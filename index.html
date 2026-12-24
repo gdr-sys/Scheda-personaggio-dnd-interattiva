@@ -5721,6 +5721,8 @@ function toggleTheme(){
 
 // ── GESTORE ERRORI GLOBALE (visibile anche senza console, utile su mobile) ──
 window.addEventListener('error', function(ev) {
+  // 'Script error.' arriva da script di altri siti (accesso, statistiche) senza dettagli, per esempio quando il telefono apre Condividi: non serve mostrarlo
+  if(!ev.error && (!ev.message || /^Script error\.?$/i.test(ev.message) || (ev.filename && ev.filename.indexOf(location.origin)!==0))) return;
   console.error('Errore globale:', ev.error);
   let errBox = document.getElementById('global-error-box');
   if(!errBox){
