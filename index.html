@@ -6251,5 +6251,29 @@ window.addEventListener('beforeunload', () => {
             <a href="mailto:noemi.marcolini@gmail.com" class="link-noemi">Noemi Marcolini</a>
         </p>
     </footer>
+<!-- Avviso: la versione nuova si chiama Pocket Hero (stesso account, stessi personaggi) -->
+<div id="ph-avviso" role="dialog" aria-modal="true" aria-labelledby="ph-avviso-titolo" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px">
+  <div style="max-width:420px;width:100%;background:var(--card,#1a1610);border:1px solid var(--border,#5c4020);border-radius:16px;padding:22px 20px;color:#eee;font-family:var(--fb,sans-serif);box-shadow:0 20px 60px rgba(0,0,0,.6)">
+    <h2 id="ph-avviso-titolo" style="margin:0 0 10px;font-family:var(--ft,serif);color:var(--gl,#edcc6e);font-size:20px">C'è una versione nuova: Pocket Hero</h2>
+    <p style="margin:0 0 10px;line-height:1.55;font-size:15px">Puoi continuare a usare questo sito, ma la versione aggiornata della scheda è su <strong>Pocket Hero</strong>: creazione guidata, livelli, riposi, dadi veri e collegamento con il master.</p>
+    <p style="margin:0 0 18px;line-height:1.55;font-size:15px">Entra con lo stesso account e ritrovi tutti i tuoi personaggi.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://pocket-hero.pages.dev/" style="flex:1 1 180px;text-align:center;background:var(--gold,#c9a84c);color:#1a1206;font-weight:700;text-decoration:none;padding:12px 14px;border-radius:999px">Vai a Pocket Hero</a>
+      <button type="button" id="ph-avviso-resta" style="flex:1 1 120px;background:none;border:1px solid var(--border,#5c4020);color:#eee;padding:12px 14px;border-radius:999px;font:inherit;cursor:pointer">Resto qui</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  // Si rivede dopo una settimana se si sceglie di restare
+  try{ var t=Number(localStorage.getItem('ph-avviso-resta')||0); if(Date.now()-t<7*864e5) return; }catch(e){}
+  var a=document.getElementById('ph-avviso'); if(!a) return;
+  a.style.display='flex';
+  var chiudi=function(){ a.style.display='none'; try{localStorage.setItem('ph-avviso-resta',String(Date.now()));}catch(e){} };
+  document.getElementById('ph-avviso-resta').addEventListener('click',chiudi);
+  a.addEventListener('click',function(ev){ if(ev.target===a) chiudi(); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') chiudi(); });
+})();
+</script>
 </body>
 </html>
