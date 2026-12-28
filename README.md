@@ -4,7 +4,7 @@
 >
 > A complete digital character sheet for **D&D 5th Edition** — works on mobile, runs entirely in the browser. No installation required.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![License: All rights reserved](https://img.shields.io/badge/License-All_rights_reserved-lightgrey.svg)
 ![No Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Single File](https://img.shields.io/badge/size-single%20HTML%20file-blue)
 ![Mobile First](https://img.shields.io/badge/mobile-optimized-blueviolet)
@@ -219,9 +219,7 @@ Contributi benvenuti!
 
 ## 📜 Licenza
 
-MIT License
-
-Questo progetto utilizza contenuti tratti dal **System Reference Document (SRD)** di D&D 5e, rilasciato da Wizards of the Coast sotto la relativa licenza.
+© 2026 Noemi Marcolini. Tutti i diritti riservati. L'app pubblicata si usa gratis; per copiare, modificare, ripubblicare o riusare il codice serve il permesso scritto dell'autrice. Testo completo in [LICENSE](LICENSE). I dati di gioco vengono dal System Reference Document 5.1 di Wizards of the Coast, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
