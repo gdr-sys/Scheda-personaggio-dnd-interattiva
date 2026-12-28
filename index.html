@@ -8,7 +8,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" crossorigin="anonymous" onerror="console.warn('Firebase app non caricato')"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js" crossorigin="anonymous" onerror="console.warn('Firebase auth non caricato')"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js" crossorigin="anonymous" onerror="console.warn('Firebase DB non caricato')"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <style>
 /* ══════════════════════════════════════════════
    SCHEDA D&D 5e — UI v2
@@ -695,7 +695,7 @@ const DmToolkitSync=(()=>{
   const push=()=>{
     clearTimeout(_pushTimer);
     _pushTimer=setTimeout(async()=>{
-      const ok=await _ensureAuth();
+      const ok=(C.dmCampaignCode||'').trim()?await _ensureAuth():false; // senza codice nessun accesso, nemmeno anonimo
       if(!ok)return;
       const ref=_ref();
       if(!ref)return;
@@ -728,7 +728,7 @@ const DmToolkitSync=(()=>{
   // Attiva/riavvia il listener — da chiamare all'avvio e ogni volta che cambia
   // il codice campagna o il nome del personaggio nelle Impostazioni.
   const refreshLink=async()=>{
-    const ok=await _ensureAuth();
+    const ok=(C.dmCampaignCode||'').trim()?await _ensureAuth():false; // senza codice nessun accesso, nemmeno anonimo
     if(_listenerRef&&_listenerHandler){try{_listenerRef.off('value',_listenerHandler);}catch(e){}_listenerRef=null;_listenerHandler=null;}
     if(!ok)return;
     const ref=_ref();
@@ -5369,10 +5369,12 @@ function pgSettings(){
       BTN('⚔ Le Mie Schede',()=>{if(typeof sbSwitchScheda==='function')sbSwitchScheda();},'sm',{style:{flex:'1'}}),
     ],{gap:'6px',marginBottom:'6px'}));
     accountCard.appendChild(BTN('🚪 Esci dall\'Account',()=>{if(typeof sbSignOut==='function')sbSignOut();},'ghost sm',{style:{width:'100%',color:'var(--rl)',borderColor:'var(--red)'}}));
+    accountCard.appendChild(mk('div',{style:{color:'var(--td)',fontSize:'13px',marginTop:'8px'}},['Per eliminare l\'account entra in Pocket Hero con lo stesso accesso: Impostazioni, Account, Elimina account.']));
   } else {
     accountCard.appendChild(mk('div',{style:{color:'var(--tk)',fontSize:'12px',marginBottom:'8px'}},['Non sei collegato a un account cloud.']));
     accountCard.appendChild(BTN('☁ Accedi con Google',()=>{if(typeof sbSignIn==='function')sbSignIn();},'gold sm',{style:{width:'100%'}}));
   }
+  accountCard.appendChild(mk('a',{href:'https://pocket-hero.pages.dev/privacy',target:'_blank',rel:'noopener',style:{display:'block',marginTop:'10px',color:'var(--gl)',fontSize:'14px'}},['Privacy e cookie']));
   p.appendChild(accountCard);
 
   // ── dm-toolkit (sync combattimento col Master) ──
@@ -6157,6 +6159,7 @@ function sbShowLogin() {
       </div>
       <button class="gold" style="padding:13px 36px;font-family:var(--ft);font-size:13px;letter-spacing:1.5px;margin-top:8px"
         onclick="sbSignIn()">☁ Accedi con Google</button>
+      <a href="https://pocket-hero.pages.dev/privacy" target="_blank" rel="noopener" style="color:var(--gl);font-size:14px">Privacy e cookie</a>
       <div style="color:var(--tk);font-size:11px">I tuoi dati sono privati e accessibili solo da te.</div>
     </div>`;
 }
